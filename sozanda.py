@@ -83,3 +83,19 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+import os
+from aiohttp import web
+
+# Render uchun kichik veb-server (uxlab qolmasligi uchun)
+async def handle(request):
+    return web.Response(text="Bot is running!")
+
+app = web.Application()
+app.router.add_get('/', handle)
+
+async def start_web_server():
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', int(os.getenv('PORT', 8080)))
+    await site.start()
