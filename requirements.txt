@@ -1,0 +1,4 @@
+aiogram
+shazamio
+yt-dlp
+static-ffmpeg
